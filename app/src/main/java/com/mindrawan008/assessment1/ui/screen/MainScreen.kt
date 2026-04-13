@@ -92,5 +92,10 @@ fun MainScreen(navController: NavHostController) {
         }) {
             Text("Bagikan")
         }
+        Button(onClick = {
+            navController.navigate("about")
+        }) {
+            Text("Tentang")
+        }
     }
 }

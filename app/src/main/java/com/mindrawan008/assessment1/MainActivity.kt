@@ -7,6 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.navigation.compose.rememberNavController
 import com.mindrawan008.assessment1.ui.screen.MainScreen
 import com.mindrawan008.assessment1.ui.theme.Assessment1Theme
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.mindrawan008.assessment1.ui.screen.AboutScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,7 +19,20 @@ class MainActivity : ComponentActivity() {
         setContent {
             Assessment1Theme {
                 val navController = rememberNavController()
-                MainScreen(navController)
+
+                NavHost(
+                    navController = navController,
+                    startDestination = "main"
+                ) {
+
+                    composable("main") {
+                        MainScreen(navController)
+                    }
+
+                    composable("about") {
+                        AboutScreen(navController)
+                    }
+                }
             }
         }
     }
