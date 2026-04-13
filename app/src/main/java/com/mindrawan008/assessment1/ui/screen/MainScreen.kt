@@ -8,6 +8,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun MainScreen(navController: NavHostController) {
@@ -17,6 +19,8 @@ fun MainScreen(navController: NavHostController) {
     var result by rememberSaveable { mutableStateOf("") }
     var isErrorNama by rememberSaveable { mutableStateOf(false) }
     var isErrorHarga by rememberSaveable { mutableStateOf(false) }
+
+    val context = LocalContext.current
 
     Column(modifier = Modifier.padding(16.dp)) {
 
@@ -78,6 +82,15 @@ fun MainScreen(navController: NavHostController) {
 
         if (result.isNotEmpty()) {
             Text("$result")
+        }
+
+        Button(onClick = {
+            val intent = Intent(Intent.ACTION_SEND)
+            intent.type = "text/plain"
+            intent.putExtra(Intent.EXTRA_TEXT, result)
+            context.startActivity(Intent.createChooser(intent, "Share via"))
+        }) {
+            Text("Bagikan")
         }
     }
 }
